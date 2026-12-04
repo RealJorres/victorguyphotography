@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * Design system — "Gulf light"
+ * VOICE   calm, coastal, confident; the photographs do the talking
+ * IDEA    a photographer's print box: every photo carries a small print label
+ * COLOUR  deep Gulf teal (dominant), tide mist (support), twilight rose (action only)
+ * TYPE    Tenor Sans for display (the existing brand face), Figtree for reading
+ * LAYOUT  full-bleed photography, one calm 1200px column, left-aligned text
+ */
+
+@theme {
+  --color-gulf-950: #072229;
+  --color-gulf-900: #0b3139;
+  --color-gulf-800: #0f3f48;
+  --color-gulf-700: #165460;
+  --color-gulf-600: #2a6b77;
+
+  --color-tide-50: #f3f8f8;
+  --color-tide-100: #e4eeef;
+  --color-tide-200: #cadcde;
+
+  --color-ink: #12272c;
+  --color-ink-muted: #4a6267;
+  --color-line: #d6e3e3;
+
+  --color-rose-50: #fcf0f4;
+  --color-rose-600: #be3a62;
+  --color-rose-700: #a02f52;
+
+  --font-display: "Tenor Sans", ui-serif, Georgia, serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --text-title--line-height: 1.1;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-[17px] leading-[1.6] text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal tracking-[-0.01em] text-balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-rose-600);
+    color: white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold whitespace-nowrap transition-colors duration-200;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[75rem] px-5 sm:px-8;
+  }
+
+  .btn-primary {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700;
+  }
+  .btn-dark {
+    @apply btn bg-gulf-900 text-white hover:bg-gulf-700;
+  }
+  .btn-outline {
+    @apply btn border border-gulf-900/25 text-gulf-900 hover:border-gulf-900 hover:bg-gulf-900/5;
+  }
+  .btn-light {
+    @apply btn border border-white/50 text-white backdrop-blur-sm hover:border-white hover:bg-white/10;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .lede {
+    @apply max-w-[38rem] text-lg leading-relaxed text-ink-muted;
+  }
+
+  /* The print label: a small caption that sits under every photo. */
+  .print-label {
+    @apply flex items-center gap-2.5 text-[13px] leading-snug text-ink-muted;
+  }
+  .print-label::before {
+    content: "";
+    @apply h-px w-4 shrink-0 bg-current opacity-60;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-semibold text-ink;
+  }
+  .field-input {
+    @apply block min-h-12 w-full rounded-lg border border-line bg-white px-3.5 text-[16px] text-ink transition-colors placeholder:text-ink-muted/60 hover:border-gulf-600 focus:border-gulf-700 focus:ring-2 focus:ring-gulf-700/20 focus:outline-none aria-invalid:border-rose-600;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] font-medium text-rose-700;
+  }
+}
